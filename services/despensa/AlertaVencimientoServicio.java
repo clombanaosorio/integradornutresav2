@@ -31,4 +31,24 @@ public class AlertaVencimientoServicio {
                         "No existe una alerta de vencimiento con el id " + id + "."));
     }
 
+    public AlertaVencimiento modificar(UUID id, AlertaVencimiento datos) {
+        AlertaVencimiento alertaExistente = buscarPorId(id);
+
+        validacion.validarMensaje(datos.getMensaje());
+        validacion.validarDíasRestantes(datos.getDíasRestantes());
+
+        alertaExistente.setMensaje(datos.getMensaje());
+        alertaExistente.setFechaAlerta(datos.getFechaAlerta());
+        alertaExistente.setDíasRestantes(datos.getDíasRestantes());
+        alertaExistente.setLeida(datos.getLeida());
+
+        return repositorio.save(alertaExistente);
+    }
+
+    public boolean eliminar(UUID id) {
+        AlertaVencimiento alertaExistente = buscarPorId(id);
+        repositorio.delete(alertaExistente);
+        return true;
+    }
+
 }
