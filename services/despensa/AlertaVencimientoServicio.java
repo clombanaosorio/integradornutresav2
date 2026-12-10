@@ -51,4 +51,17 @@ public class AlertaVencimientoServicio {
         return true;
     }
 
+    public List<AlertaVencimiento> buscarPorLeidaFalse() {
+        return repositorio.findByLeidaFalse();
+    }
+
+    public List<AlertaVencimiento> buscarPorDíasRestantesLessThanEqual(Integer días) {
+        validacion.validarDíasRestantes(días);
+        return repositorio.findByDíasRestantesLessThanEqual(días);
+    }
+
+    public List<AlertaVencimiento> buscarPorÍtemDespensaIdOrderByFechaAlertaDesc(UUID idÍtemDespensa) {
+        return repositorio.findByÍtemDespensaIdOrderByFechaAlertaDesc(idÍtemDespensa);
+    }
+
 }
