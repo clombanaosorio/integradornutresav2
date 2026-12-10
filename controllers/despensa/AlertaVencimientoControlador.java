@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.NutreAppBack2.models.despensa.AlertaVencimiento;
@@ -44,6 +45,25 @@ public class AlertaVencimientoControlador {
     public ResponseEntity<Void> eliminar(@PathVariable UUID id) {
         servicio.eliminar(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @GetMapping("/buscar/leida")
+    public ResponseEntity<List<AlertaVencimiento>> buscarPorLeidaFalse() {
+        return ResponseEntity.status(HttpStatus.OK).body(servicio.buscarPorLeidaFalse());
+    }
+
+    @GetMapping("/buscar/dias-restantes")
+    public ResponseEntity<List<AlertaVencimiento>> buscarPorDíasRestantes(
+            @RequestParam("dias") Integer días) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(servicio.buscarPorDíasRestantesLessThanEqual(días));
+    }
+
+    @GetMapping("/buscar/item-despensa")
+    public ResponseEntity<List<AlertaVencimiento>> buscarPorÍtemDespensa(
+            @RequestParam("idItemDespensa") UUID idÍtemDespensa) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(servicio.buscarPorÍtemDespensaIdOrderByFechaAlertaDesc(idÍtemDespensa));
     }
 
 }
