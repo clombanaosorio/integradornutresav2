@@ -18,4 +18,15 @@ public class AlertaVencimientoValidacion {
         }
     }
 
+    public void validarDíasRestantes(Integer díasRestantes) {
+        if (díasRestantes == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Los días restantes son obligatorios.");
+        }
+        if (díasRestantes < 0 || díasRestantes > 30) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Los días restantes deben estar entre 0 y 30.");
+        }
+    }
+
 }
