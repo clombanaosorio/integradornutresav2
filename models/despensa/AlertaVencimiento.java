@@ -9,6 +9,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "alertas_vencimiento")
@@ -30,6 +34,10 @@ public class AlertaVencimiento {
     @Column(name = "leida", nullable = false)
     private Boolean leida;
 
+    @ManyToOne
+    @JoinColumn(name = "id_item_despensa", nullable = false)
+    @JsonBackReference(value = "itemdespensa-alertavencimiento")
+    private ÍtemDespensa ítemDespensa;
 
     public AlertaVencimiento() {
     }
@@ -41,7 +49,6 @@ public class AlertaVencimiento {
         this.díasRestantes = díasRestantes;
         this.leida = leida;
     }
-
 
     public UUID getId() {
         return id;
@@ -83,6 +90,13 @@ public class AlertaVencimiento {
         this.leida = leida;
     }
 
+    public ÍtemDespensa getÍtemDespensa() {
+        return ítemDespensa;
+    }
+
+    public void setÍtemDespensa(ÍtemDespensa ítemDespensa) {
+        this.ítemDespensa = ítemDespensa;
+    }
 
     @Override
     public String toString() {
